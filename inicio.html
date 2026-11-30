@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Estudio Tercer Parcial</title>
+  <style>
+    /* Configuración estricta solicitada: fondo blanco, texto negro y fuente Arial 18pt */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18pt;
+      line-height: 1.45;
+      margin: 0;
+      padding: 20px 16px 48px 16px;
+    }
+
+    .contenedor-principal {
+      max-width: 980px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+    }
+
+    /* Encabezado institucional */
+    .encabezado {
+      border: 2px solid #000000;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .encabezado h1 {
+      margin: 0 0 6px 0;
+      font-size: 24pt;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .subtitulo {
+      margin: 0;
+      font-size: 18pt;
+      color: #000000;
+    }
+
+    /* Barra de controles superiores: filtro, salto rápido, marcador */
+    .panel-control {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid #000000;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .grupo-selectores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      flex: 1 1 540px;
+    }
+
+    select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18pt;
+      color: #000000;
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      padding: 8px 12px;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .marcador {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .badge-aciertos {
+      background-color: #d4edda;
+      color: #155724;
+      border: 2px solid #28a745;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .badge-errores {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 2px solid #dc3545;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    /* Barra de progreso */
+    .barra-progreso-contenedor {
+      width: 100%;
+      background-color: #e9ecef;
+      border: 1px solid #000000;
+      border-radius: 10px;
+      height: 18px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .barra-progreso-relleno {
+      height: 100%;
+      background-color: #1f4e78;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Tarjeta de pregunta */
+    .tarjeta-pregunta {
+      border: 2px solid #000000;
+      border-radius: 12px;
+      padding: 24px;
+      background-color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+
+    .meta-pregunta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    .etiqueta-bloque {
+      background-color: #f1f3f5;
+      border: 1px solid #000000;
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+
+    .enunciado {
+      font-size: 18pt;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 20px;
+    }
+
+    .expresion-destacada {
+      display: block;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1px solid #000000;
+      border-radius: 8px;
+      background-color: #f8f9fa;
+      font-weight: bold;
+    }
+
+    /* Lista de opciones */
+    .lista-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .opcion-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18pt;
+      color: #000000;
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .opcion-btn:hover:not(:disabled) {
+      background-color: #f1f3f5;
+    }
+
+    .opcion-btn:disabled {
+      cursor: default;
+    }
+
+    .opcion-letra {
+      font-weight: bold;
+      min-width: 34px;
+    }
+
+    /* Estados de retroalimentación: Verde correcta, Rojo incorrecta */
+    .opcion-correcta {
+      background-color: #d4edda !important;
+      border-color: #28a745 !important;
+      color: #155724 !important;
+      font-weight: bold;
+    }
+
+    .opcion-incorrecta {
+      background-color: #f8d7da !important;
+      border-color: #dc3545 !important;
+      color: #721c24 !important;
+      font-weight: bold;
+    }
+
+    /* Recuadro de solución paso a paso */
+    .caja-solucion {
+      display: none;
+      margin-top: 24px;
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 18px 22px;
+      background-color: #f8f9fa;
+      color: #000000;
+    }
+
+    .caja-solucion.visible {
+      display: block;
+    }
+
+    .titulo-solucion {
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .estado-respuesta {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .estado-respuesta.ok {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #28a745;
+    }
+
+    .estado-respuesta.mal {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #dc3545;
+    }
+
+    .pasos-solucion p {
+      margin: 8px 0;
+    }
+
+    /* Botones de navegación (Anterior / Siguiente / Reiniciar) */
+    .barra-navegacion {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-nav {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18pt;
+      font-weight: bold;
+      color: #000000;
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 12px 26px;
+      cursor: pointer;
+      min-width: 170px;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background-color: #e9ecef;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-reiniciar {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18pt;
+      color: #000000;
+      background-color: #FFFFFF;
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    .btn-reiniciar:hover {
+      background-color: #f1f3f5;
+    }
+
+    @media (max-width: 680px) {
+      .barra-navegacion {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-nav, .btn-reiniciar, select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <!-- Título principal -->
+    <header class="encabezado">
+      <h1>Guía de Estudio Tercer Parcial</h1>
+      <p class="subtitulo">Matemáticas I — Simulador Interactivo (56 Reactivos con Solución Paso a Paso)</p>
+    </header>
+
+    <!-- Panel de filtro, salto directo y puntuación -->
+    <section class="panel-control" aria-label="Controles de navegación y puntaje">
+      <div class="grupo-selectores">
+        <select id="filtroSeccion" aria-label="Filtrar por sección">
+          <option value="todos">Todas las preguntas (56)</option>
+          <option value="teoria">Parte I: Teoría (40)</option>
+          <option value="practica">Parte II: Ejercicios Prácticos (16)</option>
+        </select>
+
+        <select id="selectorPregunta" aria-label="Ir a la pregunta"></select>
+      </div>
+
+      <div class="marcador">
+        <span class="badge-aciertos" id="contadorAciertos">Aciertos: 0</span>
+        <span class="badge-errores" id="contadorErrores">Errores: 0</span>
+        <button type="button" class="btn-reiniciar" id="btnReiniciar">Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- Barra de progreso -->
+    <div class="barra-progreso-contenedor" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="barra-progreso-relleno" id="barraProgreso"></div>
+    </div>
+
+    <!-- Contenedor dinámico del reactivo actual -->
+    <main class="tarjeta-pregunta" id="tarjetaPregunta">
+      <div class="meta-pregunta">
+        <span id="indicadorNumero">Pregunta 1 de 56</span>
+        <span class="etiqueta-bloque" id="indicadorBloque">Bloque T-1</span>
+      </div>
+
+      <div class="enunciado" id="textoEnunciado"></div>
+
+      <div class="lista-opciones" id="contenedorOpciones"></div>
+
+      <div class="caja-solucion" id="cajaSolucion">
+        <div class="titulo-solucion">Solución paso a paso</div>
+        <div id="badgeEstado" class="estado-respuesta"></div>
+        <div class="pasos-solucion" id="textoSolucion"></div>
+      </div>
+    </main>
+
+    <!-- Botones de retroceso y siguiente -->
+    <nav class="barra-navegacion" aria-label="Navegación entre preguntas">
+      <button type="button" class="btn-nav" id="btnAnterior">← Anterior</button>
+      <button type="button" class="btn-nav" id="btnSiguiente">Siguiente →</button>
+    </nav>
+  </div>
+
+  <script>
+    // Base de datos completa con los 56 reactivos de la Guía de Estudio Tercer Parcial
+    const reactivos = [
+      // ================= PARTE I: TEORÍA Y CONCEPTOS BÁSICOS (40 REACTIVOS) =================
+      // BLOQUE T-1
+      {
+        id: 1,
+        codigo: "1.1",
+        seccion: "teoria",
+        bloque: "Bloque T-1. Concepto Fundamental de Factorización",
+        enunciado: "1.1 ¿En qué consiste el proceso algebraico de factorización?",
+        opciones: [
+          "En desarrollar el producto de dos o más polinomios mediante la propiedad distributiva.",
+          "En expresar una suma o resta algebraica como el producto indicado de dos o más factores.",
+          "En reducir términos semejantes de una expresión racional.",
+          "En despejar la variable independiente de una ecuación lineal."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Identificar la definición formal de factorización en álgebra.",
+          "Paso 2: Factorizar significa transformar una expresión escrita como suma o resta de términos en una multiplicación (producto indicado) de factores más simples.",
+          "Paso 3: La opción a) describe la multiplicación (el proceso inverso), la c) la reducción de términos y la d) la resolución de ecuaciones.",
+          "Respuesta correcta: b) En expresar una suma o resta algebraica como el producto indicado de dos o más factores."
+        ]
+      },
+      {
+        id: 2,
+        codigo: "1.2",
+        seccion: "teoria",
+        bloque: "Bloque T-1. Concepto Fundamental de Factorización",
+        enunciado: "1.2 ¿Cuál es el resultado de factorizar una expresión algebraica?",
+        opciones: [
+          "Obtener una suma o resta de términos semejantes.",
+          "Obtener el producto indicado de dos o más factores primos.",
+          "Eliminar los exponentes de las variables.",
+          "Encontrar el valor numérico de una constante."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Recordar que una factorización completa descompone un polinomio hasta que sus factores ya no puedan seguir factorizándose (factores primos).",
+          "Paso 2: Por ejemplo, x² − 9 se factoriza como (x + 3)(x − 3), que es un producto indicado de dos binomios primos.",
+          "Respuesta correcta: b) Obtener el producto indicado de dos o más factores primos."
+        ]
+      },
+      {
+        id: 3,
+        codigo: "1.3",
+        seccion: "teoria",
+        bloque: "Bloque T-1. Concepto Fundamental de Factorización",
+        enunciado: "1.3 ¿Qué operación algebraica es el proceso inverso de la factorización?",
+        opciones: [
+          "La simplificación de fracciones algebraicas.",
+          "La multiplicación o desarrollo de polinomios.",
+          "La radicación de términos semejantes.",
+          "El despeje de ecuaciones lineales."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Si multiplicamos (x + 2)(x + 3), obtenemos x² + 5x + 6.",
+          "Paso 2: Si partimos de x² + 5x + 6 y lo expresamos como (x + 2)(x + 3), estamos factorizando.",
+          "Paso 3: Por lo tanto, la multiplicación o desarrollo de polinomios es la operación inversa directa de la factorización.",
+          "Respuesta correcta: b) La multiplicación o desarrollo de polinomios."
+        ]
+      },
+      {
+        id: 4,
+        codigo: "1.4",
+        seccion: "teoria",
+        bloque: "Bloque T-1. Concepto Fundamental de Factorización",
+        enunciado: "1.4 ¿Cuál de las siguientes expresiones algebraicas está escrita de forma factorizada?",
+        opciones: [
+          "x² + 5x + 6",
+          "(x + 2)(x + 3)",
+          "3x² − 12 + x",
+          "4x + 8 − 2x"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Observar la operación principal que une a los elementos de cada opción.",
+          "Paso 2: Las opciones a), c) y d) son sumas y restas de términos algebraicos (polinomios desarrollados).",
+          "Paso 3: La expresión (x + 2)(x + 3) representa la multiplicación de dos factores binomiales.",
+          "Respuesta correcta: b) (x + 2)(x + 3)."
+        ]
+      },
+
+      // BLOQUE T-2
+      {
+        id: 5,
+        codigo: "2.1",
+        seccion: "teoria",
+        bloque: "Bloque T-2. Factorización de Diferencia de Cuadrados",
+        enunciado: "2.1 ¿Cuál es la factorización correcta de la diferencia de cuadrados x² − 36?",
+        opciones: [
+          "(x − 6)²",
+          "(x + 6)²",
+          "(x + 6)(x − 6)",
+          "x(x − 36)"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Aplicar la regla de diferencia de cuadrados: a² − b² = (a + b)(a − b).",
+          "Paso 2: Extraer la raíz cuadrada exacta de cada término: √(x²) = x  y  √36 = 6.",
+          "Paso 3: Formar los binomios conjugados (uno con signo + y otro con signo −): (x + 6)(x − 6).",
+          "Respuesta correcta: c) (x + 6)(x − 6)."
+        ]
+      },
+      {
+        id: 6,
+        codigo: "2.2",
+        seccion: "teoria",
+        bloque: "Bloque T-2. Factorización de Diferencia de Cuadrados",
+        enunciado: "2.2 ¿Cuál es la factorización correcta de la diferencia de cuadrados x² − 49?",
+        opciones: [
+          "(x − 7)²",
+          "(x + 7)²",
+          "(x + 7)(x − 7)",
+          "x(x − 49)"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Identificar la fórmula a² − b² = (a + b)(a − b).",
+          "Paso 2: Obtener las raíces cuadradas de los términos: √(x²) = x  y  √49 = 7.",
+          "Paso 3: Escribir el producto de binomios conjugados: (x + 7)(x − 7).",
+          "Respuesta correcta: c) (x + 7)(x − 7)."
+        ]
+      },
+      {
+        id: 7,
+        codigo: "2.3",
+        seccion: "teoria",
+        bloque: "Bloque T-2. Factorización de Diferencia de Cuadrados",
+        enunciado: "2.3 ¿Cuál es la factorización correcta de la diferencia de cuadrados x² − 64?",
+        opciones: [
+          "(x − 8)²",
+          "(x + 8)²",
+          "(x + 8)(x − 8)",
+          "x(x − 64)"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Aplicar la identidad notable a² − b² = (a + b)(a − b).",
+          "Paso 2: Calcular la raíz cuadrada de cada término: √(x²) = x  y  √64 = 8.",
+          "Paso 3: Formar los binomios conjugados: (x + 8)(x − 8).",
+          "Respuesta correcta: c) (x + 8)(x − 8)."
+        ]
+      },
+      {
+        id: 8,
+        codigo: "2.4",
+        seccion: "teoria",
+        bloque: "Bloque T-2. Factorización de Diferencia de Cuadrados",
+        enunciado: "2.4 Factoriza completamente la diferencia de cuadrados y² − 81:",
+        opciones: [
+          "(y − 9)²",
+          "(y + 9)(y − 9)",
+          "(y + 9)²",
+          "y(y − 81)"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Usar la regla a² − b² = (a + b)(a − b).",
+          "Paso 2: Extraer raíces cuadradas: √(y²) = y  y  √81 = 9.",
+          "Paso 3: Construir los binomios conjugados: (y + 9)(y − 9).",
+          "Respuesta correcta: b) (y + 9)(y − 9)."
+        ]
+      },
+
+      // BLOQUE T-3
+      {
+        id: 9,
+        codigo: "3.1",
+        seccion: "teoria",
+        bloque: "Bloque T-3. Concepto, Grado y Soluciones de Ecuaciones Lineales",
+        enunciado: "3.1 ¿Cuál es el grado máximo de la incógnita en una ecuación lineal o de primer grado con una variable?",
+        opciones: [
+          "Grado 0",
+          "Grado 1",
+          "Grado 2",
+          "Grado 3"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: El grado de una ecuación polinomial está determinado por el mayor exponente al que aparece elevada su incógnita.",
+          "Paso 2: En una ecuación lineal (ax + b = 0), la variable x tiene exponente implícito 1 (x¹ = x).",
+          "Respuesta correcta: b) Grado 1."
+        ]
+      },
+      {
+        id: 10,
+        codigo: "3.2",
+        seccion: "teoria",
+        bloque: "Bloque T-3. Concepto, Grado y Soluciones de Ecuaciones Lineales",
+        enunciado: "3.2 ¿Por qué una ecuación como 3x + 8 = 20 se denomina ecuación de primer grado?",
+        opciones: [
+          "Porque tiene un solo término independiente.",
+          "Porque el mayor exponente de su incógnita es 1.",
+          "Porque tiene una única solución negativa.",
+          "Porque solo contiene coeficientes enteros."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Analizar la variable x en la ecuación 3x + 8 = 20.",
+          "Paso 2: La incógnita x no está elevada al cuadrado ni al cubo; su exponente máximo es 1.",
+          "Paso 3: Por esta razón se clasifica como ecuación de primer grado o lineal.",
+          "Respuesta correcta: b) Porque el mayor exponente de su incógnita es 1."
+        ]
+      },
+      {
+        id: 11,
+        codigo: "3.3",
+        seccion: "teoria",
+        bloque: "Bloque T-3. Concepto, Grado y Soluciones de Ecuaciones Lineales",
+        enunciado: "3.3 ¿Cuántas soluciones puede tener como máximo una ecuación lineal de primer grado con una incógnita (ax + b = 0, con a ≠ 0)?",
+        opciones: [
+          "Ninguna solución.",
+          "Una única solución.",
+          "Dos soluciones distintas.",
+          "Tres soluciones."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Despejar x de la forma general ax + b = 0 (con a ≠ 0): ax = −b → x = −b / a.",
+          "Paso 2: Como el cociente −b / a produce un solo número real definido, toda ecuación lineal con a ≠ 0 tiene exactamente una única solución.",
+          "Respuesta correcta: b) Una única solución."
+        ]
+      },
+      {
+        id: 12,
+        codigo: "3.4",
+        seccion: "teoria",
+        bloque: "Bloque T-3. Concepto, Grado y Soluciones de Ecuaciones Lineales",
+        enunciado: "3.4 Identifica cuál de las siguientes igualdades corresponde a una ecuación lineal de primer grado con una incógnita:",
+        opciones: [
+          "3x² − 5 = 7",
+          "7x − 4 = 2x + 11",
+          "x³ + x = 0",
+          "2xy = 10"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Revisar el número de incógnitas y el exponente mayor en cada inciso.",
+          "Paso 2: a) es cuadrática (x²), c) es cúbica (x³) y d) tiene dos incógnitas multiplicándose (xy, grado 2).",
+          "Paso 3: En 7x − 4 = 2x + 11 solo aparece la incógnita x con exponente 1.",
+          "Respuesta correcta: b) 7x − 4 = 2x + 11."
+        ]
+      },
+
+      // BLOQUE T-4
+      {
+        id: 13,
+        codigo: "4.1",
+        seccion: "teoria",
+        bloque: "Bloque T-4. Resolución Directa de Ecuaciones Lineales Sencillas",
+        enunciado: "4.1 Al resolver la ecuación lineal sencilla 4x − 7 = 13, ¿cuál es el valor de x?",
+        opciones: [
+          "x = 5",
+          "x = 1.5",
+          "x = 20",
+          "x = −5"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 4x − 7 = 13.",
+          "Paso 2: Pasar el −7 sumando al lado derecho: 4x = 13 + 7 → 4x = 20.",
+          "Paso 3: Dividir entre 4: x = 20 / 4 → x = 5.",
+          "Comprobación: 4(5) − 7 = 20 − 7 = 13.",
+          "Respuesta correcta: a) x = 5."
+        ]
+      },
+      {
+        id: 14,
+        codigo: "4.2",
+        seccion: "teoria",
+        bloque: "Bloque T-4. Resolución Directa de Ecuaciones Lineales Sencillas",
+        enunciado: "4.2 Al resolver la ecuación lineal sencilla 5x − 8 = 17, ¿cuál es el valor de x?",
+        opciones: [
+          "x = 5",
+          "x = 1.8",
+          "x = 25",
+          "x = −5"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 5x − 8 = 17.",
+          "Paso 2: Sumar 8 en ambos miembros: 5x = 17 + 8 → 5x = 25.",
+          "Paso 3: Dividir entre 5: x = 25 / 5 → x = 5.",
+          "Comprobación: 5(5) − 8 = 25 − 8 = 17.",
+          "Respuesta correcta: a) x = 5."
+        ]
+      },
+      {
+        id: 15,
+        codigo: "4.3",
+        seccion: "teoria",
+        bloque: "Bloque T-4. Resolución Directa de Ecuaciones Lineales Sencillas",
+        enunciado: "4.3 Al resolver la ecuación lineal sencilla 3x − 5 = 16, ¿cuál es el valor de x?",
+        opciones: [
+          "x = 7",
+          "x = 11/3",
+          "x = 21",
+          "x = −7"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 3x − 5 = 16.",
+          "Paso 2: Pasar el −5 sumando al segundo miembro: 3x = 16 + 5 → 3x = 21.",
+          "Paso 3: Dividir entre 3: x = 21 / 3 → x = 7.",
+          "Comprobación: 3(7) − 5 = 21 − 5 = 16.",
+          "Respuesta correcta: a) x = 7."
+        ]
+      },
+      {
+        id: 16,
+        codigo: "4.4",
+        seccion: "teoria",
+        bloque: "Bloque T-4. Resolución Directa de Ecuaciones Lineales Sencillas",
+        enunciado: "4.4 Al resolver la ecuación lineal sencilla 6x − 11 = 25, ¿cuál es el valor de x?",
+        opciones: [
+          "x = 4",
+          "x = 6",
+          "x = 36",
+          "x = −6"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 6x − 11 = 25.",
+          "Paso 2: Transponer el −11 sumando: 6x = 25 + 11 → 6x = 36.",
+          "Paso 3: Dividir entre 6: x = 36 / 6 → x = 6.",
+          "Comprobación: 6(6) − 11 = 36 − 11 = 25.",
+          "Respuesta correcta: b) x = 6."
+        ]
+      },
+
+      // BLOQUE T-5
+      {
+        id: 17,
+        codigo: "5.1",
+        seccion: "teoria",
+        bloque: "Bloque T-5. Interpretación Gráfica de Sistemas de Ecuaciones 2 × 2",
+        enunciado: "5.1 En un sistema de ecuaciones lineales de 2 × 2, ¿qué representa gráficamente la solución única (x, y)?",
+        opciones: [
+          "Dos rectas paralelas que nunca se cruzan.",
+          "Dos rectas coincidentes con infinitos puntos en común.",
+          "El punto de intersección donde se cortan ambas rectas en el plano cartesiano.",
+          "El vértice de una parábola."
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Cada ecuación lineal con dos variables representa una línea recta en el plano cartesiano.",
+          "Paso 2: Cuando las dos rectas tienen distinta pendiente, se cruzan en un solo punto (x, y).",
+          "Paso 3: Las coordenadas de ese punto de intersección satisfacen ambas ecuaciones simultáneamente.",
+          "Respuesta correcta: c) El punto de intersección donde se cortan ambas rectas en el plano cartesiano."
+        ]
+      },
+      {
+        id: 18,
+        codigo: "5.2",
+        seccion: "teoria",
+        bloque: "Bloque T-5. Interpretación Gráfica de Sistemas de Ecuaciones 2 × 2",
+        enunciado: "5.2 Cuando un sistema de ecuaciones lineales de 2 × 2 no tiene solución, ¿cómo son sus rectas en el plano cartesiano?",
+        opciones: [
+          "Rectas perpendiculares que forman 90°.",
+          "Rectas paralelas que nunca se intersecan.",
+          "Rectas coincidentes una encima de la otra.",
+          "Rectas que se cruzan en el origen (0, 0)."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Un sistema sin solución se clasifica como inconsistente.",
+          "Paso 2: Gráficamente, significa que no existe ningún punto (x, y) que pertenezca a ambas rectas a la vez.",
+          "Paso 3: En el plano cartesiano, dos rectas que jamás se cruzan son rectas paralelas (tienen la misma pendiente y distinta ordenada al origen).",
+          "Respuesta correcta: b) Rectas paralelas que nunca se intersecan."
+        ]
+      },
+      {
+        id: 19,
+        codigo: "5.3",
+        seccion: "teoria",
+        bloque: "Bloque T-5. Interpretación Gráfica de Sistemas de Ecuaciones 2 × 2",
+        enunciado: "5.3 Si un sistema de ecuaciones lineales de 2 × 2 tiene infinitas soluciones, ¿cómo se representa gráficamente?",
+        opciones: [
+          "Dos rectas paralelas separadas entre sí.",
+          "Dos rectas coincidentes (una superpuesta sobre la otra).",
+          "Dos rectas que se cortan en un único punto.",
+          "Una parábola que cruza el eje X."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Un sistema con infinitas soluciones se denomina consistente dependiente porque una ecuación es múltiplo de la otra.",
+          "Paso 2: Al graficar ambas ecuaciones, todos sus puntos coinciden, formando una sola recta superpuesta sobre la otra.",
+          "Respuesta correcta: b) Dos rectas coincidentes (una superpuesta sobre la otra)."
+        ]
+      },
+      {
+        id: 20,
+        codigo: "5.4",
+        seccion: "teoria",
+        bloque: "Bloque T-5. Interpretación Gráfica de Sistemas de Ecuaciones 2 × 2",
+        enunciado: "5.4 En el método gráfico para sistemas de 2 × 2, si dos rectas se intersecan en el punto P(3, −1), ¿qué significa este resultado?",
+        opciones: [
+          "Que x = −1 y y = 3.",
+          "Que x = 3 y y = −1 es la solución única del sistema.",
+          "Que el sistema no tiene solución.",
+          "Que las ecuaciones son equivalentes."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: En todo par ordenado P(x, y), la primera coordenada corresponde al eje horizontal (x) y la segunda al eje vertical (y).",
+          "Paso 2: Para P(3, −1), se tiene x = 3  y  y = −1.",
+          "Paso 3: Al ser un único punto de corte, representa la solución única del sistema.",
+          "Respuesta correcta: b) Que x = 3 y y = −1 es la solución única del sistema."
+        ]
+      },
+
+      // BLOQUE T-6
+      {
+        id: 21,
+        codigo: "6.1",
+        seccion: "teoria",
+        bloque: "Bloque T-6. Despeje de Variables en Ecuaciones Lineales",
+        enunciado: "6.1 Despeja la variable y de la siguiente ecuación: 10y − 2x = 20",
+        opciones: [
+          "y = (1/5)x + 2",
+          "y = −(1/5)x + 2",
+          "y = 5x + 2",
+          "y = 2x + 20"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 10y − 2x = 20.",
+          "Paso 2: Pasar −2x sumando al lado derecho: 10y = 2x + 20.",
+          "Paso 3: Dividir toda la ecuación entre 10: y = (2x + 20) / 10 = (2/10)x + (20/10).",
+          "Paso 4: Simplificar fracciones (2/10 = 1/5 y 20/10 = 2): y = (1/5)x + 2.",
+          "Respuesta correcta: a) y = (1/5)x + 2."
+        ]
+      },
+      {
+        id: 22,
+        codigo: "6.2",
+        seccion: "teoria",
+        bloque: "Bloque T-6. Despeje de Variables en Ecuaciones Lineales",
+        enunciado: "6.2 Despeja la variable y de la siguiente ecuación: 8y − 4x = 24",
+        opciones: [
+          "y = (1/2)x + 3",
+          "y = −(1/2)x + 3",
+          "y = 2x + 3",
+          "y = 4x + 24"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 8y − 4x = 24.",
+          "Paso 2: Pasar −4x sumando al segundo miembro: 8y = 4x + 24.",
+          "Paso 3: Dividir cada término entre 8: y = (4/8)x + (24/8).",
+          "Paso 4: Simplificar fracciones (4/8 = 1/2 y 24/8 = 3): y = (1/2)x + 3.",
+          "Respuesta correcta: a) y = (1/2)x + 3."
+        ]
+      },
+      {
+        id: 23,
+        codigo: "6.3",
+        seccion: "teoria",
+        bloque: "Bloque T-6. Despeje de Variables en Ecuaciones Lineales",
+        enunciado: "6.3 Despeja la variable y de la siguiente ecuación: 12y − 3x = 36",
+        opciones: [
+          "y = (1/4)x + 3",
+          "y = −(1/4)x + 3",
+          "y = 4x + 3",
+          "y = 3x + 36"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 12y − 3x = 36.",
+          "Paso 2: Pasar −3x sumando al lado derecho: 12y = 3x + 36.",
+          "Paso 3: Dividir cada término entre 12: y = (3/12)x + (36/12).",
+          "Paso 4: Simplificar fracciones (3/12 = 1/4 y 36/12 = 3): y = (1/4)x + 3.",
+          "Respuesta correcta: a) y = (1/4)x + 3."
+        ]
+      },
+      {
+        id: 24,
+        codigo: "6.4",
+        seccion: "teoria",
+        bloque: "Bloque T-6. Despeje de Variables en Ecuaciones Lineales",
+        enunciado: "6.4 Despeja la variable y de la siguiente ecuación: 6y − 2x = 18",
+        opciones: [
+          "y = (1/3)x + 3",
+          "y = −(1/3)x + 3",
+          "y = 3x + 3",
+          "y = 2x + 18"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Partir de la ecuación: 6y − 2x = 18.",
+          "Paso 2: Transponer −2x sumando: 6y = 2x + 18.",
+          "Paso 3: Dividir cada término entre 6: y = (2/6)x + (18/6).",
+          "Paso 4: Simplificar fracciones (2/6 = 1/3 y 18/6 = 3): y = (1/3)x + 3.",
+          "Respuesta correcta: a) y = (1/3)x + 3."
+        ]
+      },
+
+      // BLOQUE T-7
+      {
+        id: 25,
+        codigo: "7.1",
+        seccion: "teoria",
+        bloque: "Bloque T-7. Identificación de la Fórmula General Cuadrática",
+        enunciado: "7.1 ¿Cuál de las siguientes expresiones corresponde a la Fórmula General para resolver ecuaciones cuadráticas de la forma ax² + bx + c = 0 (con a ≠ 0)?",
+        opciones: [
+          "x = [ −b ± √(b² − 4ac) ] / (2a)",
+          "x = [ b ± √(b² − 4ac) ] / (2a)",
+          "x = [ −b ± √(b² + 4ac) ] / (2a)",
+          "x = [ −b ± √(b² − 4ac) ] / a"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Verificar los tres elementos clave de la Fórmula General cuadrática:",
+          "  • El primer término del numerador lleva signo negativo: −b.",
+          "  • Dentro de la raíz cuadrada (discriminante) va una resta: b² − 4ac.",
+          "  • Todo el numerador se divide entre el doble de a: 2a.",
+          "Paso 2: La única opción que cumple los tres requisitos es x = [ −b ± √(b² − 4ac) ] / (2a).",
+          "Respuesta correcta: a) x = [ −b ± √(b² − 4ac) ] / (2a)."
+        ]
+      },
+      {
+        id: 26,
+        codigo: "7.2",
+        seccion: "teoria",
+        bloque: "Bloque T-7. Identificación de la Fórmula General Cuadrática",
+        enunciado: "7.2 Selecciona la expresión escrita correctamente para la Fórmula General de una ecuación de segundo grado ax² + bx + c = 0 (con a ≠ 0):",
+        opciones: [
+          "x = [ b ± √(b² − 4ac) ] / (2a)",
+          "x = [ −b ± √(b² − 4ac) ] / (2a)",
+          "x = [ −b ± √(b² + 4ac) ] / (2a)",
+          "x = [ −b ± √(b² − 4ac) ] / a"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Revisar los signos y denominadores de cada opción.",
+          "Paso 2: La opción a) omite el signo menos en −b; la c) cambia el signo a +4ac; la d) divide solo entre a en lugar de 2a.",
+          "Paso 3: La expresión correcta es x = [ −b ± √(b² − 4ac) ] / (2a).",
+          "Respuesta correcta: b) x = [ −b ± √(b² − 4ac) ] / (2a)."
+        ]
+      },
+      {
+        id: 27,
+        codigo: "7.3",
+        seccion: "teoria",
+        bloque: "Bloque T-7. Identificación de la Fórmula General Cuadrática",
+        enunciado: "7.3 Identifica cuál de las siguientes fórmulas permite hallar las raíces de ax² + bx + c = 0 (con a ≠ 0):",
+        opciones: [
+          "x = [ −b ± √(b² + 4ac) ] / (2a)",
+          "x = [ −b ± √(b² − 4ac) ] / a",
+          "x = [ −b ± √(b² − 4ac) ] / (2a)",
+          "x = [ b ± √(b² − 4ac) ] / (2a)"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Recordar la fórmula cuadrática estándar: x = [ −b ± √(b² − 4ac) ] / (2a).",
+          "Paso 2: Comparar con las cuatro alternativas y descartar aquellas con errores en −b, −4ac o 2a.",
+          "Respuesta correcta: c) x = [ −b ± √(b² − 4ac) ] / (2a)."
+        ]
+      },
+      {
+        id: 28,
+        codigo: "7.4",
+        seccion: "teoria",
+        bloque: "Bloque T-7. Identificación de la Fórmula General Cuadrática",
+        enunciado: "7.4 En la Fórmula General x = [ −b ± √(b² − 4ac) ] / (2a), ¿qué nombre recibe la expresión dentro del radical (b² − 4ac)?",
+        opciones: [
+          "Discriminante.",
+          "Coeficiente principal.",
+          "Término independiente.",
+          "Producto notable."
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: La expresión Δ = b² − 4ac se llama discriminante porque permite 'discriminar' (distinguir) el tipo y número de soluciones de la ecuación cuadrática:",
+          "  • Si Δ > 0: dos soluciones reales distintas.",
+          "  • Si Δ = 0: una solución real repetida.",
+          "  • Si Δ < 0: no tiene soluciones reales.",
+          "Respuesta correcta: a) Discriminante."
+        ]
+      },
+
+      // BLOQUE T-8
+      {
+        id: 29,
+        codigo: "8.1",
+        seccion: "teoria",
+        bloque: "Bloque T-8. Traducción de Lenguaje Común a Algebraico",
+        enunciado: "8.1 Al traducir de lenguaje común a algebraico el enunciado: “se compran x kg de almendra a $60/kg y y kg de nuez a $35/kg gastando $440 en total”, ¿qué ecuación representa el costo total?",
+        opciones: [
+          "x + y = 440",
+          "60x + 35y = 440",
+          "35x + 60y = 440",
+          "95(x + y) = 440"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Identificar el costo de la almendra: (precio por kg) × (cantidad de kg) = 60x.",
+          "Paso 2: Identificar el costo de la nuez: (precio por kg) × (cantidad de kg) = 35y.",
+          "Paso 3: Sumar ambos gastos e igualar al gasto total ($440): 60x + 35y = 440.",
+          "Respuesta correcta: b) 60x + 35y = 440."
+        ]
+      },
+      {
+        id: 30,
+        codigo: "8.2",
+        seccion: "teoria",
+        bloque: "Bloque T-8. Traducción de Lenguaje Común a Algebraico",
+        enunciado: "8.2 Al traducir de lenguaje común a algebraico el enunciado: “se compran x kg de pistache a $45/kg y y kg de cacahuate a $25/kg gastando $380 en total”, ¿qué ecuación representa el costo total?",
+        opciones: [
+          "x + y = 380",
+          "45x + 25y = 380",
+          "25x + 45y = 380",
+          "70(x + y) = 380"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Expresar el gasto en pistache: $45 por x kg = 45x.",
+          "Paso 2: Expresar el gasto en cacahuate: $25 por y kg = 25y.",
+          "Paso 3: Sumar ambos importes e igualar al total gastado ($380): 45x + 25y = 380.",
+          "Respuesta correcta: b) 45x + 25y = 380."
+        ]
+      },
+      {
+        id: 31,
+        codigo: "8.3",
+        seccion: "teoria",
+        bloque: "Bloque T-8. Traducción de Lenguaje Común a Algebraico",
+        enunciado: "8.3 Al traducir de lenguaje común a algebraico el enunciado: “se compran x kg de avellana a $80/kg y y kg de pasa a $40/kg gastando $520 en total”, ¿qué ecuación representa el costo total?",
+        opciones: [
+          "x + y = 520",
+          "80x + 40y = 520",
+          "40x + 80y = 520",
+          "120(x + y) = 520"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Calcular el gasto en avellana: $80 por x kg = 80x.",
+          "Paso 2: Calcular el gasto en pasa: $40 por y kg = 40y.",
+          "Paso 3: La suma de ambos costos debe ser igual a $520: 80x + 40y = 520.",
+          "Respuesta correcta: b) 80x + 40y = 520."
+        ]
+      },
+      {
+        id: 32,
+        codigo: "8.4",
+        seccion: "teoria",
+        bloque: "Bloque T-8. Traducción de Lenguaje Común a Algebraico",
+        enunciado: "8.4 Al traducir de lenguaje común a algebraico el enunciado: “se compran x kg de café a $90/kg y y kg de cacao a $50/kg gastando $610 en total”, ¿qué ecuación representa el costo total?",
+        opciones: [
+          "x + y = 610",
+          "90x + 50y = 610",
+          "50x + 90y = 610",
+          "140(x + y) = 610"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Multiplicar el precio del café ($90/kg) por su cantidad (x kg): 90x.",
+          "Paso 2: Multiplicar el precio del cacao ($50/kg) por su cantidad (y kg): 50y.",
+          "Paso 3: Igualar la suma al gasto total ($610): 90x + 50y = 610.",
+          "Respuesta correcta: b) 90x + 50y = 610."
+        ]
+      },
+
+      // BLOQUE T-9
+      {
+        id: 33,
+        codigo: "9.1",
+        seccion: "teoria",
+        bloque: "Bloque T-9. Forma General y Términos de la Ecuación Cuadrática",
+        enunciado: "9.1 ¿Cuál es la forma general de una ecuación cuadrática completa con una incógnita?",
+        opciones: [
+          "ax + b = 0, con a ≠ 0",
+          "ax² + bx + c = 0, con a ≠ 0, b ≠ 0, c ≠ 0",
+          "ax² + c = 0, con b = 0",
+          "ax³ + bx² + c = 0"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Una ecuación cuadrática (grado 2) completa contiene los tres términos: cuadrático (ax²), lineal (bx) e independiente (c).",
+          "Paso 2: Para que ninguno de los tres términos desaparezca, los tres coeficientes deben ser distintos de cero: a ≠ 0, b ≠ 0, c ≠ 0.",
+          "Respuesta correcta: b) ax² + bx + c = 0, con a ≠ 0, b ≠ 0, c ≠ 0."
+        ]
+      },
+      {
+        id: 34,
+        codigo: "9.2",
+        seccion: "teoria",
+        bloque: "Bloque T-9. Forma General y Términos de la Ecuación Cuadrática",
+        enunciado: "9.2 En la ecuación cuadrática general ax² + bx + c = 0, ¿qué término recibe el nombre de término lineal?",
+        opciones: [
+          "ax²",
+          "bx",
+          "c",
+          "0"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Identificar cada parte de ax² + bx + c = 0:",
+          "  • ax² es el término cuadrático (exponente 2).",
+          "  • bx es el término lineal (exponente 1).",
+          "  • c es el término independiente (sin variable).",
+          "Respuesta correcta: b) bx."
+        ]
+      },
+      {
+        id: 35,
+        codigo: "9.3",
+        seccion: "teoria",
+        bloque: "Bloque T-9. Forma General y Términos de la Ecuación Cuadrática",
+        enunciado: "9.3 En la ecuación cuadrática completa ax² + bx + c = 0, ¿qué nombre recibe el término c?",
+        opciones: [
+          "Término cuadrático.",
+          "Término lineal.",
+          "Término independiente.",
+          "Coeficiente principal."
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: En ax² + bx + c = 0, la letra c representa un valor numérico constante que no acompaña a la variable x.",
+          "Paso 2: Por no depender de la incógnita, se denomina término independiente.",
+          "Respuesta correcta: c) Término independiente."
+        ]
+      },
+      {
+        id: 36,
+        codigo: "9.4",
+        seccion: "teoria",
+        bloque: "Bloque T-9. Forma General y Términos de la Ecuación Cuadrática",
+        enunciado: "9.4 En la ecuación cuadrática general ax² + bx + c = 0, ¿qué nombre recibe el término ax²?",
+        opciones: [
+          "Término cuadrático.",
+          "Término lineal.",
+          "Término independiente.",
+          "Término constante."
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: El término ax² contiene la incógnita elevada a la segunda potencia (al cuadrado).",
+          "Paso 2: Por ello recibe el nombre de término cuadrático y determina el grado 2 de la ecuación.",
+          "Respuesta correcta: a) Término cuadrático."
+        ]
+      },
+
+      // BLOQUE T-10
+      {
+        id: 37,
+        codigo: "10.1",
+        seccion: "teoria",
+        bloque: "Bloque T-10. Clasificación de Ecuaciones Cuadráticas",
+        enunciado: "10.1 ¿Cómo se clasifica la ecuación cuadrática 5x² − 20 = 0?",
+        opciones: [
+          "Ecuación cuadrática completa.",
+          "Ecuación cuadrática incompleta mixta.",
+          "Ecuación cuadrática incompleta pura.",
+          "Ecuación lineal de dos incógnitas."
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Comparar 5x² − 20 = 0 con ax² + bx + c = 0.",
+          "Paso 2: Tiene término cuadrático (5x²) y término independiente (−20), pero falta el término lineal (b = 0).",
+          "Paso 3: Cuando falta el término lineal (ax² + c = 0), la ecuación se clasifica como cuadrática incompleta pura.",
+          "Respuesta correcta: c) Ecuación cuadrática incompleta pura."
+        ]
+      },
+      {
+        id: 38,
+        codigo: "10.2",
+        seccion: "teoria",
+        bloque: "Bloque T-10. Clasificación de Ecuaciones Cuadráticas",
+        enunciado: "10.2 ¿Cómo se clasifica la ecuación cuadrática 4x² − 12x = 0?",
+        opciones: [
+          "Ecuación cuadrática completa.",
+          "Ecuación cuadrática incompleta mixta.",
+          "Ecuación cuadrática incompleta pura.",
+          "Ecuación lineal de primer grado."
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Comparar 4x² − 12x = 0 con ax² + bx + c = 0.",
+          "Paso 2: Contiene el término cuadrático (4x²) y el término lineal (−12x), pero falta el término independiente (c = 0).",
+          "Paso 3: Las ecuaciones de la forma ax² + bx = 0 se clasifican como cuadráticas incompletas mixtas.",
+          "Respuesta correcta: b) Ecuación cuadrática incompleta mixta."
+        ]
+      },
+      {
+        id: 39,
+        codigo: "10.3",
+        seccion: "teoria",
+        bloque: "Bloque T-10. Clasificación de Ecuaciones Cuadráticas",
+        enunciado: "10.3 ¿Cómo se clasifica la ecuación cuadrática 3x² + 5x − 2 = 0?",
+        opciones: [
+          "Ecuación cuadrática completa.",
+          "Ecuación cuadrática incompleta mixta.",
+          "Ecuación cuadrática incompleta pura.",
+          "Ecuación lineal de dos variables."
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Identificar los coeficientes en 3x² + 5x − 2 = 0: a = 3, b = 5, c = −2.",
+          "Paso 2: Como los tres coeficientes son diferentes de cero (están presentes los términos cuadrático, lineal e independiente), es una ecuación cuadrática completa.",
+          "Respuesta correcta: a) Ecuación cuadrática completa."
+        ]
+      },
+      {
+        id: 40,
+        codigo: "10.4",
+        seccion: "teoria",
+        bloque: "Bloque T-10. Clasificación de Ecuaciones Cuadráticas",
+        enunciado: "10.4 ¿Cómo se clasifica la ecuación cuadrática 7x² − 63 = 0?",
+        opciones: [
+          "Ecuación cuadrática completa.",
+          "Ecuación cuadrática incompleta mixta.",
+          "Ecuación cuadrática incompleta pura.",
+          "Ecuación lineal homogénea."
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Observar que en 7x² − 63 = 0 aparecen el término cuadrático (7x²) y el independiente (−63), pero b = 0.",
+          "Paso 2: Toda ecuación cuadrática de la forma ax² + c = 0 se denomina ecuación cuadrática incompleta pura.",
+          "Respuesta correcta: c) Ecuación cuadrática incompleta pura."
+        ]
+      },
+
+      // ================= PARTE II: EJERCICIOS DE RESOLUCIÓN CON PROCEDIMIENTO (16 EJERCICIOS) =================
+      // BLOQUE R-1: FACTORIZACIÓN DE TRINOMIOS x² + bx + c
+      {
+        id: 41,
+        codigo: "R-1.1",
+        seccion: "practica",
+        bloque: "Bloque R-1. Factorización de Trinomios x² + bx + c",
+        enunciado: "1.1 Factoriza completamente el siguiente trinomio de la forma x² + bx + c:<span class='expresion-destacada'>x² + 5x − 24</span>",
+        opciones: [
+          "(x + 8)(x − 3)",
+          "(x − 8)(x + 3)",
+          "(x + 6)(x − 4)",
+          "(x + 12)(x − 2)"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1: Identificar b = +5 y c = −24 en el trinomio x² + 5x − 24.",
+          "Paso 2: Buscar dos números m y n que multiplicados den −24 y sumados den +5.",
+          "Paso 3: Probamos pares de factores de −24: (+8) × (−3) = −24  y  (+8) + (−3) = +5.",
+          "Paso 4: Escribir el producto de dos binomios: (x + 8)(x − 3).",
+          "Respuesta correcta: a) (x + 8)(x − 3)."
+        ]
+      },
+      {
+        id: 42,
+        codigo: "R-1.2",
+        seccion: "practica",
+        bloque: "Bloque R-1. Factorización de Trinomios x² + bx + c",
+        enunciado: "1.2 Factoriza completamente el siguiente trinomio de la forma x² + bx + c:<span class='expresion-destacada'>x² + 3x − 28</span>",
+        opciones: [
+          "(x − 7)(x + 4)",
+          "(x + 7)(x − 4)",
+          "(x + 14)(x − 2)",
+          "(x − 14)(x + 2)"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1: Identificar b = +3 y c = −28 en el trinomio x² + 3x − 28.",
+          "Paso 2: Buscar dos números que multiplicados den −28 y sumados den +3.",
+          "Paso 3: Los números son +7 y −4, ya que (+7) × (−4) = −28  y  (+7) + (−4) = +3.",
+          "Paso 4: Expresar la factorización como (x + 7)(x − 4).",
+          "Respuesta correcta: b) (x + 7)(x − 4)."
+        ]
+      },
+      {
+        id: 43,
+        codigo: "R-1.3",
+        seccion: "practica",
+        bloque: "Bloque R-1. Factorización de Trinomios x² + bx + c",
+        enunciado: "1.3 Factoriza completamente el siguiente trinomio de la forma x² + bx + c:<span class='expresion-destacada'>x² + 4x − 21</span>",
+        opciones: [
+          "(x − 7)(x + 3)",
+          "(x + 21)(x − 1)",
+          "(x + 7)(x − 3)",
+          "(x − 21)(x + 1)"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1: Identificar b = +4 y c = −21 en el trinomio x² + 4x − 21.",
+          "Paso 2: Buscar dos números que multiplicados den −21 y sumados den +4.",
+          "Paso 3: Dichos números son +7 y −3, porque (+7) × (−3) = −21  y  (+7) + (−3) = +4.",
+          "Paso 4: Formar los binomios: (x + 7)(x − 3).",
+          "Respuesta correcta: c) (x + 7)(x − 3)."
+        ]
+      },
+      {
+        id: 44,
+        codigo: "R-1.4",
+        seccion: "practica",
+        bloque: "Bloque R-1. Factorización de Trinomios x² + bx + c",
+        enunciado: "1.4 Factoriza completamente el siguiente trinomio de la forma x² + bx + c:<span class='expresion-destacada'>x² + 2x − 35</span>",
+        opciones: [
+          "(x − 7)(x + 5)",
+          "(x + 35)(x − 1)",
+          "(x − 35)(x + 1)",
+          "(x + 7)(x − 5)"
+        ],
+        correcta: 3,
+        solucion: [
+          "Paso 1: Identificar b = +2 y c = −35 en el trinomio x² + 2x − 35.",
+          "Paso 2: Buscar dos números que multiplicados den −35 y sumados den +2.",
+          "Paso 3: Los números son +7 y −5, ya que (+7) × (−5) = −35  y  (+7) + (−5) = +2.",
+          "Paso 4: Escribir el producto factorizado: (x + 7)(x − 5).",
+          "Respuesta correcta: d) (x + 7)(x − 5)."
+        ]
+      },
+
+      // BLOQUE R-2: ECUACIONES LINEALES CON SIGNOS DE AGRUPACIÓN
+      {
+        id: 45,
+        codigo: "R-2.1",
+        seccion: "practica",
+        bloque: "Bloque R-2. Ecuaciones Lineales con Signos de Agrupación",
+        enunciado: "2.1 Resuelve la siguiente ecuación lineal de primer grado con signos de agrupación:<span class='expresion-destacada'>4(2x − 3) − 2(x − 5) = 3x + 13</span>",
+        opciones: [
+          "x = 3",
+          "x = 5",
+          "x = −5",
+          "x = 15"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1 (Eliminar paréntesis aplicando propiedad distributiva): 8x − 12 − 2x + 10 = 3x + 13.",
+          "Paso 2 (Reducir términos semejantes en el lado izquierdo): 6x − 2 = 3x + 13.",
+          "Paso 3 (Transponer términos con x a la izquierda y números a la derecha): 6x − 3x = 13 + 2 → 3x = 15.",
+          "Paso 4 (Despejar x): x = 15 / 3 → x = 5.",
+          "Comprobación: 4(2(5) − 3) − 2(5 − 5) = 3(5) + 13 → 4(7) − 2(0) = 15 + 13 → 28 = 28.",
+          "Respuesta correcta: b) x = 5."
+        ]
+      },
+      {
+        id: 46,
+        codigo: "R-2.2",
+        seccion: "practica",
+        bloque: "Bloque R-2. Ecuaciones Lineales con Signos de Agrupación",
+        enunciado: "2.2 Resuelve la siguiente ecuación lineal de primer grado con signos de agrupación:<span class='expresion-destacada'>5(2x − 4) − 3(x − 2) = 4x − 2</span>",
+        opciones: [
+          "x = 4",
+          "x = −4",
+          "x = 2",
+          "x = 6"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1 (Eliminar paréntesis multiplicando): 10x − 20 − 3x + 6 = 4x − 2.",
+          "Paso 2 (Reducir términos semejantes): 7x − 14 = 4x − 2.",
+          "Paso 3 (Transponer términos): 7x − 4x = −2 + 14 → 3x = 12.",
+          "Paso 4 (Despejar x): x = 12 / 3 → x = 4.",
+          "Comprobación: 5(2(4) − 4) − 3(4 − 2) = 4(4) − 2 → 5(4) − 3(2) = 16 − 2 → 20 − 6 = 14 → 14 = 14.",
+          "Respuesta correcta: a) x = 4."
+        ]
+      },
+      {
+        id: 47,
+        codigo: "R-2.3",
+        seccion: "practica",
+        bloque: "Bloque R-2. Ecuaciones Lineales con Signos de Agrupación",
+        enunciado: "2.3 Resuelve la siguiente ecuación lineal de primer grado con signos de agrupación:<span class='expresion-destacada'>3(2x − 5) − 2(x − 4) = 2x + 5</span>",
+        opciones: [
+          "x = −6",
+          "x = 3",
+          "x = 6",
+          "x = 12"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1 (Eliminar paréntesis): 6x − 15 − 2x + 8 = 2x + 5.",
+          "Paso 2 (Reducir términos semejantes): 4x − 7 = 2x + 5.",
+          "Paso 3 (Transponer términos): 4x − 2x = 5 + 7 → 2x = 12.",
+          "Paso 4 (Despejar x): x = 12 / 2 → x = 6.",
+          "Comprobación: 3(2(6) − 5) − 2(6 − 4) = 2(6) + 5 → 3(7) − 2(2) = 12 + 5 → 21 − 4 = 17 → 17 = 17.",
+          "Respuesta correcta: c) x = 6."
+        ]
+      },
+      {
+        id: 48,
+        codigo: "R-2.4",
+        seccion: "practica",
+        bloque: "Bloque R-2. Ecuaciones Lineales con Signos de Agrupación",
+        enunciado: "2.4 Resuelve la siguiente ecuación lineal de primer grado con signos de agrupación:<span class='expresion-destacada'>5(2x − 1) − 3(x − 4) = 4x + 19</span>",
+        opciones: [
+          "x = −4",
+          "x = 3",
+          "x = 12",
+          "x = 4"
+        ],
+        correcta: 3,
+        solucion: [
+          "Paso 1 (Eliminar paréntesis): 10x − 5 − 3x + 12 = 4x + 19.",
+          "Paso 2 (Reducir términos semejantes): 7x + 7 = 4x + 19.",
+          "Paso 3 (Transponer términos): 7x − 4x = 19 − 7 → 3x = 12.",
+          "Paso 4 (Despejar x): x = 12 / 3 → x = 4.",
+          "Comprobación: 5(2(4) − 1) − 3(4 − 4) = 4(4) + 19 → 5(7) − 3(0) = 16 + 19 → 35 = 35.",
+          "Respuesta correcta: d) x = 4."
+        ]
+      },
+
+      // BLOQUE R-3: SISTEMAS DE ECUACIONES LINEALES 2 × 2
+      {
+        id: 49,
+        codigo: "R-3.1",
+        seccion: "practica",
+        bloque: "Bloque R-3. Sistemas de Ecuaciones Lineales de 2 × 2",
+        enunciado: "3.1 Resuelve el siguiente sistema de ecuaciones lineales de 2 × 2:<span class='expresion-destacada'>3x + 2y = 19<br>5x − 2y = 5</span>",
+        opciones: [
+          "x = 3,  y = 5",
+          "x = 5,  y = 3",
+          "x = 3,  y = −5",
+          "x = 4,  y = 2"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1 (Método de suma y resta para eliminar y): Sumamos ambas ecuaciones verticalmente porque +2y y −2y son opuestos: (3x + 5x) + (2y − 2y) = 19 + 5 → 8x = 24.",
+          "Paso 2 (Despejar x): x = 24 / 8 → x = 3.",
+          "Paso 3 (Sustituir x = 3 en la primera ecuación): 3(3) + 2y = 19 → 9 + 2y = 19 → 2y = 10 → y = 5.",
+          "Comprobación en ec. 2: 5(3) − 2(5) = 15 − 10 = 5.",
+          "Respuesta correcta: a) x = 3,  y = 5."
+        ]
+      },
+      {
+        id: 50,
+        codigo: "R-3.2",
+        seccion: "practica",
+        bloque: "Bloque R-3. Sistemas de Ecuaciones Lineales de 2 × 2",
+        enunciado: "3.2 Resuelve el siguiente sistema de ecuaciones lineales de 2 × 2:<span class='expresion-destacada'>4x + 3y = 22<br>2x − 3y = 2</span>",
+        opciones: [
+          "x = 2,  y = 4",
+          "x = 4,  y = 2",
+          "x = 4,  y = −2",
+          "x = 6,  y = 2"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1 (Suma y resta para eliminar y): Sumamos ambas ecuaciones (+3y − 3y = 0): (4x + 2x) = 22 + 2 → 6x = 24.",
+          "Paso 2 (Despejar x): x = 24 / 6 → x = 4.",
+          "Paso 3 (Sustituir x = 4 en la primera ecuación): 4(4) + 3y = 22 → 16 + 3y = 22 → 3y = 6 → y = 2.",
+          "Comprobación en ec. 2: 2(4) − 3(2) = 8 − 6 = 2.",
+          "Respuesta correcta: b) x = 4,  y = 2."
+        ]
+      },
+      {
+        id: 51,
+        codigo: "R-3.3",
+        seccion: "practica",
+        bloque: "Bloque R-3. Sistemas de Ecuaciones Lineales de 2 × 2",
+        enunciado: "3.3 Resuelve el siguiente sistema de ecuaciones lineales de 2 × 2:<span class='expresion-destacada'>2x + 5y = 16<br>4x − 5y = 2</span>",
+        opciones: [
+          "x = 2,  y = 3",
+          "x = 3,  y = −2",
+          "x = 3,  y = 2",
+          "x = 6,  y = 2"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1 (Suma y resta para eliminar y): Sumamos ambas ecuaciones (+5y − 5y = 0): (2x + 4x) = 16 + 2 → 6x = 18.",
+          "Paso 2 (Despejar x): x = 18 / 6 → x = 3.",
+          "Paso 3 (Sustituir x = 3 en la primera ecuación): 2(3) + 5y = 16 → 6 + 5y = 16 → 5y = 10 → y = 2.",
+          "Comprobación en ec. 2: 4(3) − 5(2) = 12 − 10 = 2.",
+          "Respuesta correcta: c) x = 3,  y = 2."
+        ]
+      },
+      {
+        id: 52,
+        codigo: "R-3.4",
+        seccion: "practica",
+        bloque: "Bloque R-3. Sistemas de Ecuaciones Lineales de 2 × 2",
+        enunciado: "3.4 Resuelve el siguiente sistema de ecuaciones lineales de 2 × 2:<span class='expresion-destacada'>4x + 3y = 26<br>2x − 3y = 4</span>",
+        opciones: [
+          "x = 2,  y = 5",
+          "x = 5,  y = −2",
+          "x = 4,  y = 2",
+          "x = 5,  y = 2"
+        ],
+        correcta: 3,
+        solucion: [
+          "Paso 1 (Suma y resta para eliminar y): Sumamos ambas ecuaciones (+3y − 3y = 0): (4x + 2x) = 26 + 4 → 6x = 30.",
+          "Paso 2 (Despejar x): x = 30 / 6 → x = 5.",
+          "Paso 3 (Sustituir x = 5 en la primera ecuación): 4(5) + 3y = 26 → 20 + 3y = 26 → 3y = 6 → y = 2.",
+          "Comprobación en ec. 2: 2(5) − 3(2) = 10 − 6 = 4.",
+          "Respuesta correcta: d) x = 5,  y = 2."
+        ]
+      },
+
+      // BLOQUE R-4: ECUACIONES CUADRÁTICAS COMPLETAS POR FÓRMULA GENERAL
+      {
+        id: 53,
+        codigo: "R-4.1",
+        seccion: "practica",
+        bloque: "Bloque R-4. Ecuaciones Cuadráticas Completas por Fórmula General",
+        enunciado: "4.1 Resuelve la siguiente ecuación cuadrática completa utilizando la fórmula general:<span class='expresion-destacada'>x² − 7x + 10 = 0</span>",
+        opciones: [
+          "x₁ = 5,  x₂ = 2",
+          "x₁ = −5,  x₂ = −2",
+          "x₁ = 7,  x₂ = 10",
+          "x₁ = 10,  x₂ = 1"
+        ],
+        correcta: 0,
+        solucion: [
+          "Paso 1 (Identificar coeficientes): a = 1,  b = −7,  c = 10.",
+          "Paso 2 (Sustituir en la Fórmula General x = [ −b ± √(b² − 4ac) ] / (2a)): x = [ −(−7) ± √((−7)² − 4(1)(10)) ] / [ 2(1) ].",
+          "Paso 3 (Resolver discriminante): x = [ 7 ± √(49 − 40) ] / 2 = [ 7 ± √9 ] / 2 = (7 ± 3) / 2.",
+          "Paso 4 (Obtener ambas raíces): x₁ = (7 + 3) / 2 = 10 / 2 = 5   |   x₂ = (7 − 3) / 2 = 4 / 2 = 2.",
+          "Respuesta correcta: a) x₁ = 5,  x₂ = 2."
+        ]
+      },
+      {
+        id: 54,
+        codigo: "R-4.2",
+        seccion: "practica",
+        bloque: "Bloque R-4. Ecuaciones Cuadráticas Completas por Fórmula General",
+        enunciado: "4.2 Resuelve la siguiente ecuación cuadrática completa utilizando la fórmula general:<span class='expresion-destacada'>x² − 8x + 12 = 0</span>",
+        opciones: [
+          "x₁ = −6,  x₂ = −2",
+          "x₁ = 6,  x₂ = 2",
+          "x₁ = 4,  x₂ = 3",
+          "x₁ = 8,  x₂ = 12"
+        ],
+        correcta: 1,
+        solucion: [
+          "Paso 1 (Identificar coeficientes): a = 1,  b = −8,  c = 12.",
+          "Paso 2 (Sustituir en la Fórmula General): x = [ −(−8) ± √((−8)² − 4(1)(12)) ] / [ 2(1) ].",
+          "Paso 3 (Calcular el discriminante): x = [ 8 ± √(64 − 48) ] / 2 = [ 8 ± √16 ] / 2 = (8 ± 4) / 2.",
+          "Paso 4 (Calcular x₁ y x₂): x₁ = (8 + 4) / 2 = 12 / 2 = 6   |   x₂ = (8 − 4) / 2 = 4 / 2 = 2.",
+          "Respuesta correcta: b) x₁ = 6,  x₂ = 2."
+        ]
+      },
+      {
+        id: 55,
+        codigo: "R-4.3",
+        seccion: "practica",
+        bloque: "Bloque R-4. Ecuaciones Cuadráticas Completas por Fórmula General",
+        enunciado: "4.3 Resuelve la siguiente ecuación cuadrática completa utilizando la fórmula general:<span class='expresion-destacada'>x² − 6x + 8 = 0</span>",
+        opciones: [
+          "x₁ = −4,  x₂ = −2",
+          "x₁ = 8,  x₂ = 1",
+          "x₁ = 4,  x₂ = 2",
+          "x₁ = 6,  x₂ = 2"
+        ],
+        correcta: 2,
+        solucion: [
+          "Paso 1 (Identificar coeficientes): a = 1,  b = −6,  c = 8.",
+          "Paso 2 (Sustituir en la Fórmula General): x = [ −(−6) ± √((−6)² − 4(1)(8)) ] / [ 2(1) ].",
+          "Paso 3 (Simplificar discriminante): x = [ 6 ± √(36 − 32) ] / 2 = [ 6 ± √4 ] / 2 = (6 ± 2) / 2.",
+          "Paso 4 (Calcular x₁ y x₂): x₁ = (6 + 2) / 2 = 8 / 2 = 4   |   x₂ = (6 − 2) / 2 = 4 / 2 = 2.",
+          "Respuesta correcta: c) x₁ = 4,  x₂ = 2."
+        ]
+      },
+      {
+        id: 56,
+        codigo: "R-4.4",
+        seccion: "practica",
+        bloque: "Bloque R-4. Ecuaciones Cuadráticas Completas por Fórmula General",
+        enunciado: "4.4 Resuelve la siguiente ecuación cuadrática completa utilizando la fórmula general:<span class='expresion-destacada'>x² − 9x + 14 = 0</span>",
+        opciones: [
+          "x₁ = −7,  x₂ = −2",
+          "x₁ = 14,  x₂ = 1",
+          "x₁ = 9,  x₂ = 2",
+          "x₁ = 7,  x₂ = 2"
+        ],
+        correcta: 3,
+        solucion: [
+          "Paso 1 (Identificar coeficientes): a = 1,  b = −9,  c = 14.",
+          "Paso 2 (Sustituir en la Fórmula General): x = [ −(−9) ± √((−9)² − 4(1)(14)) ] / [ 2(1) ].",
+          "Paso 3 (Resolver discriminante): x = [ 9 ± √(81 − 56) ] / 2 = [ 9 ± √25 ] / 2 = (9 ± 5) / 2.",
+          "Paso 4 (Obtener las dos soluciones): x₁ = (9 + 5) / 2 = 14 / 2 = 7   |   x₂ = (9 − 5) / 2 = 4 / 2 = 2.",
+          "Respuesta correcta: d) x₁ = 7,  x₂ = 2."
+        ]
+      }
+    ];
+
+    // Estado de la aplicación
+    let filtroActual = "todos";
+    let listaFiltrada = [...reactivos];
+    let indiceActual = 0;
+    // Almacena las respuestas elegidas por el usuario: { [idReactivo]: indiceOpcionSeleccionada }
+    const respuestasUsuario = {};
+
+    // Referencias al DOM
+    const filtroSeccion = document.getElementById("filtroSeccion");
+    const selectorPregunta = document.getElementById("selectorPregunta");
+    const contadorAciertos = document.getElementById("contadorAciertos");
+    const contadorErrores = document.getElementById("contadorErrores");
+    const btnReiniciar = document.getElementById("btnReiniciar");
+    const barraProgreso = document.getElementById("barraProgreso");
+    const indicadorNumero = document.getElementById("indicadorNumero");
+    const indicadorBloque = document.getElementById("indicadorBloque");
+    const textoEnunciado = document.getElementById("textoEnunciado");
+    const contenedorOpciones = document.getElementById("contenedorOpciones");
+    const cajaSolucion = document.getElementById("cajaSolucion");
+    const badgeEstado = document.getElementById("badgeEstado");
+    const textoSolucion = document.getElementById("textoSolucion");
+    const btnAnterior = document.getElementById("btnAnterior");
+    const btnSiguiente = document.getElementById("btnSiguiente");
+
+    const letras = ["a)", "b)", "c)", "d)"];
+
+    // Actualiza la lista filtrada y reconstruye el menú desplegable de salto rápido
+    function aplicarFiltro(nuevoFiltro) {
+      filtroActual = nuevoFiltro;
+      if (filtroActual === "todos") {
+        listaFiltrada = [...reactivos];
+      } else {
+        listaFiltrada = reactivos.filter(r => r.seccion === filtroActual);
+      }
+      indiceActual = 0;
+      poblarSelectorPreguntas();
+      renderizarPregunta();
+    }
+
+    function poblarSelectorPreguntas() {
+      selectorPregunta.innerHTML = "";
+      listaFiltrada.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        const yaRespondida = respuestasUsuario[item.id] !== undefined;
+        const marca = yaRespondida
+          ? (respuestasUsuario[item.id] === item.correcta ? " ✓" : " ✗")
+          : "";
+        opt.textContent = `Reactivo ${item.codigo} (${idx + 1}/${listaFiltrada.length})${marca}`;
+        selectorPregunta.appendChild(opt);
+      });
+    }
+
+    function actualizarMarcador() {
+      let aciertos = 0;
+      let errores = 0;
+
+      reactivos.forEach(item => {
+        if (respuestasUsuario[item.id] !== undefined) {
+          if (respuestasUsuario[item.id] === item.correcta) {
+            aciertos++;
+          } else {
+            errores++;
+          }
+        }
+      });
+
+      contadorAciertos.textContent = `Aciertos: ${aciertos}`;
+      contadorErrores.textContent = `Errores: ${errores}`;
+
+      const totalRespondidas = aciertos + errores;
+      const porcentaje = Math.round((totalRespondidas / reactivos.length) * 100);
+      barraProgreso.style.width = `${porcentaje}%`;
+    }
+
+    function renderizarPregunta() {
+      const actual = listaFiltrada[indiceActual];
+      if (!actual) return;
+
+      selectorPregunta.value = indiceActual;
+      indicadorNumero.textContent = `Pregunta ${indiceActual + 1} de ${listaFiltrada.length}`;
+      indicadorBloque.textContent = actual.bloque;
+      textoEnunciado.innerHTML = actual.enunciado;
+
+      // Limpiar opciones previas
+      contenedorOpciones.innerHTML = "";
+
+      const seleccionPrevia = respuestasUsuario[actual.id];
+      const estaRespondida = seleccionPrevia !== undefined;
+
+      actual.opciones.forEach((textoOpcion, idxOpcion) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "opcion-btn";
+        boton.disabled = estaRespondida;
+
+        // Aplicar colores verde/rojo si ya fue contestada
+        if (estaRespondida) {
+          if (idxOpcion === actual.correcta) {
+            boton.classList.add("opcion-correcta");
+          } else if (idxOpcion === seleccionPrevia) {
+            boton.classList.add("opcion-incorrecta");
+          }
+        }
+
+        const spanLetra = document.createElement("span");
+        spanLetra.className = "opcion-letra";
+        spanLetra.textContent = letras[idxOpcion];
+
+        const spanTexto = document.createElement("span");
+        spanTexto.textContent = textoOpcion;
+
+        boton.appendChild(spanLetra);
+        boton.appendChild(spanTexto);
+
+        boton.addEventListener("click", () => seleccionarRespuesta(idxOpcion));
+        contenedorOpciones.appendChild(boton);
+      });
+
+      // Mostrar u ocultar el recuadro de solución paso a paso
+      if (estaRespondida) {
+        mostrarSolucion(actual, seleccionPrevia);
+      } else {
+        cajaSolucion.classList.remove("visible");
+      }
+
+      // Actualizar estado de botones Anterior y Siguiente
+      btnAnterior.disabled = indiceActual === 0;
+      btnSiguiente.disabled = indiceActual === listaFiltrada.length - 1;
+    }
+
+    function seleccionarRespuesta(indiceElegido) {
+      const actual = listaFiltrada[indiceActual];
+      if (respuestasUsuario[actual.id] !== undefined) return;
+
+      respuestasUsuario[actual.id] = indiceElegido;
+      actualizarMarcador();
+      poblarSelectorPreguntas();
+      renderizarPregunta();
+    }
+
+    function mostrarSolucion(reactivo, indiceElegido) {
+      const esCorrecta = indiceElegido === reactivo.correcta;
+
+      badgeEstado.className = "estado-respuesta " + (esCorrecta ? "ok" : "mal");
+      badgeEstado.textContent = esCorrecta
+        ? "¡Respuesta correcta!"
+        : `Respuesta incorrecta. Elegiste ${letras[indiceElegido]} y la correcta es ${letras[reactivo.correcta]}`;
+
+      textoSolucion.innerHTML = "";
+      reactivo.solucion.forEach(paso => {
+        const p = document.createElement("p");
+        p.textContent = paso;
+        textoSolucion.appendChild(p);
+      });
+
+      cajaSolucion.classList.add("visible");
+    }
+
+    // Eventos de controles
+    filtroSeccion.addEventListener("change", (e) => {
+      aplicarFiltro(e.target.value);
+    });
+
+    selectorPregunta.addEventListener("change", (e) => {
+      indiceActual = parseInt(e.target.value, 10);
+      renderizarPregunta();
+    });
+
+    btnAnterior.addEventListener("click", () => {
+      if (indiceActual > 0) {
+        indiceActual--;
+        renderizarPregunta();
+      }
+    });
+
+    btnSiguiente.addEventListener("click", () => {
+      if (indiceActual < listaFiltrada.length - 1) {
+        indiceActual++;
+        renderizarPregunta();
+      }
+    });
+
+    btnReiniciar.addEventListener("click", () => {
+      for (const clave in respuestasUsuario) {
+        delete respuestasUsuario[clave];
+      }
+      indiceActual = 0;
+      actualizarMarcador();
+      poblarSelectorPreguntas();
+      renderizarPregunta();
+    });
+
+    // Soporte de teclado (flechas izquierda y derecha para navegar)
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowLeft" && indiceActual > 0) {
+        indiceActual--;
+        renderizarPregunta();
+      } else if (e.key === "ArrowRight" && indiceActual < listaFiltrada.length - 1) {
+        indiceActual++;
+        renderizarPregunta();
+      }
+    });
+
+    // Inicialización al cargar la página
+    window.onload = function () {
+      poblarSelectorPreguntas();
+      actualizarMarcador();
+      renderizarPregunta();
+    };
+  </script>
+</body>
+</html>
